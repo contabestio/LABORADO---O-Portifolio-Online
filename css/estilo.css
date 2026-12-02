@@ -1,7 +1,7 @@
 body{
   font-family: Geneva;
   background-color: #D5B893;
-   margin: 0;
+  margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
@@ -11,18 +11,12 @@ a{
   font-size: 2vh;
   color: #e1ecf8;
 }
-.cadastrar{
-  font-family: Georgia;
-  text-decoration: none;
-  font-size: 2vh;
-  color: #e1ecf8;
-}
 h1{
   font-family: papyrus;
   font-size: 20px;
   max-width: 200px;
-   margin: 0;
-   color: #e1ecf8;
+  margin: 0;
+  color: #e1ecf8;
 }
 p{
   font-family: helvetica;
@@ -32,16 +26,15 @@ p{
   color: #b8cce2;
 }
 a:hover{
- color: #25344F;
- 
+  color: #25344F;
 }
 .header{
   padding: 2vh;
   background-color: #25344F;
   display: grid;
-  grid-template-columns: 5fr 1fr 1fr 1fr 1fr ;
+  grid-template-columns: 5fr 1fr 1fr 1fr 1fr;
   gap: 3vh;
-  border-bottom:2vh solid #b8cce2;
+  border-bottom: 2vh solid #b8cce2;
 }
 .headerDiv{
   color: #e1ecf8;
@@ -50,6 +43,10 @@ a:hover{
   border: 0.35vh solid #b8cce2;
   border-radius: 1.5vh;
   height: 2vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
 }
 .titulo{
   background-color: #617891;
@@ -61,10 +58,93 @@ a:hover{
   border: 0.35vh solid #b8cce2;
   border-radius: 1.5vh;
 }
-.cadastrar{
+.cadastro{
   width: 100%;
+  box-sizing: border-box;
+  padding: 4vh 2vw;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  gap: 2vh;
+}
+.cadastro > p{
+  font-family: Georgia;
+  font-size: 2vh;
+  max-width: 600px;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: center;
+  color: #e1ecf8;
+  background-color: #25344F;
+  padding: 1.5vh 2vh;
+  border: 0.35vh solid #b8cce2;
+  border-radius: 1.5vh;
+}
+.cadastro-form{
+  width: 100%;
+  max-width: 600px;
+  box-sizing: border-box;
+  padding: 3vh 3vw;
+  background-color: #25344F;
+  border: 0.35vh solid #b8cce2;
+  border-bottom: 1.5vh solid #b8cce2;
+  border-radius: 1.5vh;
+  display: flex;
+  flex-direction: column;
+  gap: 2vh;
+}
+.cadastro-form .campo{
+  display: flex;
+  flex-direction: column;
+  gap: 0.8vh;
+  width: 100%;
+}
+.cadastro-form label{
+  font-family: Georgia;
+  font-size: 2vh;
+  color: #e1ecf8;
+}
+.cadastro-form input,
+.cadastro-form select,
+.cadastro-form textarea{
+  width: 100%;
+  box-sizing: border-box;
+  font-family: Georgia;
+  font-size: 1.8vh;
+  color: #e1ecf8;
+  background-color: #617891;
+  padding: 1.4vh 1.6vh;
+  border: 0.35vh solid #b8cce2;
+  border-radius: 1.5vh;
+  outline: none;
+}
+.cadastro-form input:focus,
+.cadastro-form select:focus,
+.cadastro-form textarea:focus{
+  border-color: #e1ecf8;
+}
+.cadastro-form select option{
+  background-color: #25344F;
+  color: #e1ecf8;
+}
+.cadastro-form textarea{
+  min-height: 12vh;
+  resize: vertical;
+}
+.cadastro-form button[type="submit"]{
+  width: 100%;
+  margin-top: 1vh;
+  font-family: Georgia;
+  font-size: 2vh;
+  color: #e1ecf8;
+  background-color: #617891;
+  padding: 1.8vh 3vh;
+  border: 0.35vh solid #b8cce2;
+  border-radius: 1.5vh;
+  cursor: pointer;
+}
+.cadastro-form button[type="submit"]:hover{
+  background-color: #b8cce2;
+  color: #25344F;
 }

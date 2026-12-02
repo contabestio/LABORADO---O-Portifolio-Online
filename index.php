@@ -14,7 +14,7 @@
       <div class="titulo"><h1>LABORADO</h1> <p>O Portfolio Online</p></div>
       <a href="cadastro.php" class="headerDiv">SIGN UP</a>
       <a href="login.php" class="headerDiv">LOG IN</a>
-      <a href="listar.php" class="headerDiv">ADICIONAR</a>
+      <a href="adicionar.php" class="headerDiv">ADICIONAR</a>
       <a href="editar.php" class="headerDiv">EDITAR</a>
   </header>
 </body>
