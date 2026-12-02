@@ -1,51 +1,117 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="css/estilo.css">
   <title>Document</title>
 </head>
+
 <body>
   <header>
     <div class="header">
-      <div class="titulo"><h1>LABORADO</h1> <p>O Portfolio Online</p></div>
+      <div class="titulo">
+        <h1>LABORADO</h1>
+        <p>O Portfolio Online</p>
+      </div>
   </header>
   <div>
-  <?php
-$conn = new mysqli($servidor, $usuario, $senha, $banco);
+    <?php
+    require_once __DIR__ . '/includes/conexao.php';
 
-if ($conn->connect_error) {
-    die("Falha na conexão: " . $conn->connect_error);
-}
-$conn->set_charset("utf8mb4");
+    if ($_SERVER["REQUEST_METHOD"] === "POST") {
+      $nome = $_POST['nome'] ?? '';
+      $email = $_POST['email'] ?? '';
+      $idade = (int) ($_POST['idade'] ?? 0);
+      $area_atuacao = $_POST['area_atuacao'] ?? '';
+      $experiencia = mb_substr($_POST['experiencia'] ?? '', 0, 500);
+      $atuacao_atual = $_POST['atuacao_atual'] ?? '';
+      $formacoes_permitidas = [
+        'Básico incompleto',
+        'Básico',
+        'Graduado',
+        'Pós-Graduado',
+        'Mestrado',
+        'Pós-Mestrado',
+        'Doutorado',
+        'Pós-Doutorado',
+      ];
 
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $nome = $_POST['nome'];
-    $email = $_POST['email'];
-    $idade = (int) $_POST['idade'];
-    $formacao = $_POST['formacao'];
-    $area_atuacao = $_POST['area_atuacao'];
-    $experiencia = mb_substr($_POST['experiencia'], 0, 500);
-    $atuacao_atual = $_POST['atuacao_atual'];
+      $formacao = $_POST['formacao'] ?? '';
 
-    $sql = "INSERT INTO usuarios (nome, email, idade, formacao, area_atuacao, experiencia, atuacao_atual) 
-            VALUES (?, ?, ?, ?, ?, ?, ?)";
-            
-    $stmt = $conn->prepare($sql);
-    $stmt->bind_param("ssissss", $nome, $email, $idade, $formacao, $area_atuacao, $experiencia, $atuacao_atual);
+      if (!in_array($formacao, $formacoes_permitidas, true)) {
+        echo "<p>Selecione uma opção de formação válida.</p>";
+      } else {
 
-    if ($stmt->execute()) {
-        echo "Cadastro profissional salvo com sucesso!";
-    } else {
-        echo "Erro ao salvar: " . $stmt->error;
+        $sql = "INSERT INTO usuarios (nome, email, idade, formacao, area_atuacao, experiencia, atuacao_atual)
+                VALUES (?, ?, ?, ?, ?, ?, ?)";
+      }
+      $stmt = $conn->prepare($sql);
+      $stmt->bind_param("ssissss", $nome, $email, $idade, $formacao, $area_atuacao, $experiencia, $atuacao_atual);
+
+      if ($stmt->execute()) {
+        echo "<p>Cadastro profissional salvo com sucesso!</p>";
+      } else {
+        echo "<p>Erro ao salvar: " . htmlspecialchars($stmt->error, ENT_QUOTES, 'UTF-8') . "</p>";
+      }
+
+      $stmt->close();
     }
 
-    $stmt->close();
-}
-$conn->close();
-?>
-</form>
-</div>
+    $conn->close();
+    ?>
+    <div class="cadastro">
+      <form action="" method="POST">
+        <div>
+          <label for="nome">Nome:</label>
+          <input type="text" id="nome" name="nome" required>
+        </div>
+
+        <div>
+          <label for="email">E-mail:</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+
+        <div>
+          <label for="idade">Idade:</label>
+          <input type="number" id="idade" name="idade" min="0" max="255" required>
+        </div>
+
+        <div>
+          <label for="formacao">Formação:</label>
+          <select id="formacao" name="formacao" required>
+            <option value="" disabled selected>Selecione uma opção</option>
+            <option value="Básico incompleto">Básico incompleto</option>
+            <option value="Básico">Básico</option>
+            <option value="Graduado">Graduado</option>
+            <option value="Pós-Graduado">Pós-Graduado</option>
+            <option value="Mestrado">Mestrado</option>
+            <option value="Pós-Mestrado">Pós-Mestrado</option>
+            <option value="Doutorado">Doutorado</option>
+            <option value="Pós-Doutorado">Pós-Doutorado</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="area_atuacao">Área de atuação:</label>
+          <input type="text" id="area_atuacao" name="area_atuacao" required>
+        </div>
+
+        <div>
+          <label for="experiencia">Experiência (até 500 caracteres):</label>
+          <textarea id="experiencia" name="experiencia" maxlength="500"></textarea>
+        </div>
+
+        <div>
+          <label for="atuacao_atual">Atuação atual:</label>
+          <input type="text" id="atuacao_atual" name="atuacao_atual" required>
+        </div>
+
+        <button type="submit">Salvar cadastro</button>
+      </form>
+    </div>
+  </div>
 </body>
+
 </html>
