@@ -17,6 +17,9 @@
       <a href="adicionar.php" class="headerDiv">ADICIONAR</a>
       <a href="editar.php" class="headerDiv">EDITAR</a>
   </header>
+  <div class="pagina">
+    <button class="mostrar">MOSTRAR</button>
+  </div>
 </body>
 
 </html>
