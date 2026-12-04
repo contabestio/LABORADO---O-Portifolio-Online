@@ -1,12 +1,16 @@
+<?php
+session_start();
+$emailLogado = $_SESSION['email'] ?? null;
+?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="css/estilo.css">
     <script src="js/script.js" defer></script>
-    <title>Document</title>
+    <title>Adicionar Portfólio - LABORADO</title>
 </head>
 
 <body>
@@ -29,7 +33,7 @@
 
         if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $nome = $_POST['nome'] ?? '';
-            $email = $_POST['email'] ?? '';
+            $email = $emailLogado !== null ? $emailLogado : trim(strtolower($_POST['email'] ?? ''));
             $idade = (int) ($_POST['idade'] ?? 0);
             $area_atuacao = $_POST['area_atuacao'] ?? '';
             $experiencia = mb_substr($_POST['experiencia'] ?? '', 0, 500);
@@ -50,20 +54,19 @@
             if (!in_array($formacao, $formacoes_permitidas, true)) {
                 echo "<p class=\"caixa\">Selecione uma opção de formação válida.</p>";
             } else {
-
                 $sql = "INSERT INTO usuarios (nome, email, idade, formacao, area_atuacao, experiencia, atuacao_atual)
-                VALUES (?, ?, ?, ?, ?, ?, ?)";
-            }
-            $stmt = $conn->prepare($sql);
-            $stmt->bind_param("ssissss", $nome, $email, $idade, $formacao, $area_atuacao, $experiencia, $atuacao_atual);
+                        VALUES (?, ?, ?, ?, ?, ?, ?)";
+                $stmt = $conn->prepare($sql);
+                $stmt->bind_param("ssissss", $nome, $email, $idade, $formacao, $area_atuacao, $experiencia, $atuacao_atual);
 
-            if ($stmt->execute()) {
-                echo "<p class=\"caixa\">Cadastro profissional salvo com sucesso!</p>";
-            } else {
-                echo "<p class=\"caixa\">Erro ao salvar: " . htmlspecialchars($stmt->error, ENT_QUOTES, 'UTF-8') . "</p>";
-            }
+                if ($stmt->execute()) {
+                    echo "<p class=\"caixa\">Cadastro profissional salvo com sucesso!</p>";
+                } else {
+                    echo "<p class=\"caixa\">Erro ao salvar: " . htmlspecialchars($stmt->error, ENT_QUOTES, 'UTF-8') . "</p>";
+                }
 
-            $stmt->close();
+                $stmt->close();
+            }
         }
 
         $conn->close();
@@ -76,7 +79,7 @@
 
             <div>
                 <label for="email">E-mail:</label>
-                <input type="email" id="email" name="email" required>
+                <input type="email" id="email" name="email" value="<?= $emailLogado !== null ? htmlspecialchars($emailLogado, ENT_QUOTES, 'UTF-8') : '' ?>" <?= $emailLogado !== null ? 'readonly' : '' ?> required>
             </div>
 
             <div>
